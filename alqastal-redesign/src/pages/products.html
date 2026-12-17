@@ -1,0 +1,96 @@
+<main>
+  <section class="p-hero">
+    <div class="wrap p-hero-grid">
+      <div>
+        <nav class="crumbs reveal" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><i class="ph ph-caret-left"></i><span aria-current="page">المنتجات</span></nav>
+        <h1 class="reveal" style="--i:1">كل منتجاتنا في مكان واحد</h1>
+        <p class="reveal" style="--i:2">اختر الماركة أو الحجم، أو ابحث عن نكهتك المفضلة.</p>
+        <div class="counts reveal" style="--i:3">
+          <div><strong id="cProducts">0</strong><span>منتج</span></div>
+          <div><strong id="cBrands">0</strong><span>ماركة</span></div>
+          <div><strong id="cFlavors">0</strong><span>نكهة</span></div>
+        </div>
+      </div>
+      <div class="shelf reveal" style="--i:2" aria-hidden="true">
+        <img src="assets/products/topfresh-200-lemonmint-30.webp" alt="" style="--d:1;inset-inline-start:7%;width:13%">
+        <img src="assets/products/share-200-grape-32.webp" alt="" style="--d:2;inset-inline-start:22%;width:13%">
+        <img src="assets/products/dumez-300-mango-66.webp" alt="" style="--d:0;inset-inline-start:38%;width:22%">
+        <img src="assets/products/oliver-200-orange-47.webp" alt="" style="--d:2;inset-inline-start:63%;width:13%">
+        <img src="assets/products/aejah-200-straw-63.webp" alt="" style="--d:3;inset-inline-start:79%;width:13%">
+      </div>
+    </div>
+  </section>
+
+  <div class="rail-wrap">
+    <div class="wrap">
+      <div class="rail" id="rail" role="group" aria-label="تصفية حسب الماركة"></div>
+    </div>
+  </div>
+
+  <section class="wrap" id="catalog" aria-label="قائمة المنتجات">
+    <div class="toolbar">
+      <div class="seg" id="sizeSeg" role="group" aria-label="تصفية حسب الحجم"></div>
+      <label class="search">
+        <span class="sr-only">ابحث عن نكهة</span>
+        <i class="ph ph-magnifying-glass"></i>
+        <input id="q" type="search" placeholder="ابحث عن نكهة، مثل مانجا" autocomplete="off">
+      </label>
+    </div>
+    <div class="result-line" aria-live="polite"><span id="resultText"></span><button class="clear-btn" id="clearBtn" type="button"><i class="ph ph-x"></i>مسح الفلاتر</button></div>
+    <div class="grid" id="grid">
+      <div class="empty" id="empty">
+        <i class="ph ph-orange-slice"></i>
+        <h3>ما لقينا منتج بهالمواصفات</h3>
+        <p>جرّب حجماً آخر أو نكهة مختلفة.</p>
+        <button class="btn btn-ghost" type="button" id="emptyReset">عرض كل المنتجات</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="dumezTitle">
+    <div class="glass-band reveal">
+      <div>
+        <img class="logo-d" src="assets/brand-5.webp" alt="دوميز">
+        <h2 id="dumezTitle">دوميز، بالعبوة الزجاجية</h2>
+        <p>سبع نكهات منتقاة من أجود الفواكه، من الرمان إلى البرتقال والجزر.</p>
+        <button class="btn btn-primary" type="button" data-brand-jump="dumez">عرض نكهات دوميز<i class="ph ph-arrow-left"></i></button>
+      </div>
+      <div class="bottles" id="bottles"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="private-label">
+    <div class="wrap pl">
+      <div class="pl-media reveal"><div class="wall" id="plWall"></div></div>
+      <div class="reveal" style="--i:1">
+        <div class="sec-head" style="margin-bottom:0">
+          <h2>نصنّع علامتك الخاصة</h2>
+          <p>عندك ماركة وبدك عصير يحمل اسمك؟ مصنعنا بينتج لشركاء محليين وإقليميين من الفكرة للرف.</p>
+        </div>
+        <ul class="steps">
+          <li><i class="ph ph-drop"></i><div><strong>النكهة والوصفة</strong><span>نختار معك النكهات والتركيبة المناسبة لسوقك.</span></div></li>
+          <li><i class="ph ph-package"></i><div><strong>العبوة والتصميم</strong><span>أحجام كرتون من 125 حتى 250 مل بتصميمك.</span></div></li>
+          <li><i class="ph ph-truck"></i><div><strong>الإنتاج والتوريد</strong><span>إنتاج بمعايير ISO 22000 وHACCP، وتوريد داخل الأردن وخارجه.</span></div></li>
+        </ul>
+        <a class="btn btn-primary" href="index.html#contact" style="margin-top:30px">تواصل معنا<i class="ph ph-arrow-left"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="qv" id="qv" aria-labelledby="qvTitle">
+  <button class="qv-close" id="qvClose" aria-label="إغلاق"><i class="ph ph-x"></i></button>
+  <div class="qv-grid">
+    <div class="qv-pic" id="qvPic"><img id="qvImg" src="" alt=""></div>
+    <div class="qv-body">
+      <span class="brand" id="qvBrand"></span>
+      <h2 id="qvTitle"></h2>
+      <div class="qv-specs">
+        <div><span>الحجم</span><strong id="qvSize"></strong></div>
+        <div><span>العبوة</span><strong id="qvPack"></strong></div>
+      </div>
+      <div id="qvAlsoWrap"><p class="qv-also">متوفر أيضاً بحجم</p><div class="qv-sizes" id="qvSizes"></div></div>
+      <a class="btn btn-primary" id="qvOrder" href="#" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i>اطلب عبر واتساب</a>
+    </div>
+  </div>
+</dialog>

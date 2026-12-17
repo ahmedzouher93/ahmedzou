@@ -45,34 +45,34 @@
     });
   });
 
-  // Contact form: inline validation, loading and success states
-  const form = document.getElementById('contactForm');
-  if (form) {
-  const btn = document.getElementById('sendBtn');
-  const status = document.getElementById('formStatus');
-  const check = el => {
-    const ok = el.checkValidity();
-    el.closest('.field').classList.toggle('invalid', !ok);
-    return ok;
-  };
-  form.querySelectorAll('input,select,textarea').forEach(el => el.addEventListener('blur', () => check(el)));
-  form.addEventListener('submit', e => {
-    e.preventDefault();
+  // Forms: inline validation, loading and success states (any form with data-validate)
+  document.querySelectorAll('form[data-validate]').forEach(form => {
+    const btn = form.querySelector('button[type="submit"]');
+    const label = btn.querySelector('span');
+    const idle = label.textContent;
+    const status = form.querySelector('.form-status');
     const fields = [...form.querySelectorAll('input,select,textarea')];
-    const valid = fields.map(check).every(Boolean);
-    if (!valid) { form.querySelector('.invalid input,.invalid select,.invalid textarea').focus(); return; }
-    btn.classList.add('loading');
-    btn.querySelector('span').textContent = 'جاري الإرسال...';
-    // Demo only: connect this to the real backend or email service
-    setTimeout(() => {
-      btn.classList.remove('loading');
-      btn.querySelector('span').textContent = 'إرسال';
-      form.reset();
-      status.classList.add('show');
-    }, 1100);
+    const check = el => {
+      const ok = el.checkValidity();
+      el.closest('.field').classList.toggle('invalid', !ok);
+      return ok;
+    };
+    fields.forEach(el => el.addEventListener('blur', () => check(el)));
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      status.classList.remove('show');
+      if (!fields.map(check).every(Boolean)) { form.querySelector('.invalid input,.invalid select,.invalid textarea').focus(); return; }
+      btn.classList.add('loading');
+      label.textContent = 'جاري الإرسال...';
+      // Demo only: connect this to the real backend or email service
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        label.textContent = idle;
+        form.reset();
+        status.classList.add('show');
+      }, 1100);
+    });
   });
-
-  }
 
   const yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();

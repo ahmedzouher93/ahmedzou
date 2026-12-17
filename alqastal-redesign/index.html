@@ -11,27 +11,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
-<link rel="preload" as="image" href="assets/campaign-15.webp">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
 <header class="header" id="top">
   <nav class="wrap nav" aria-label="القائمة الرئيسية">
-    <a href="#top" class="logo" aria-label="القسطل، الصفحة الرئيسية">
+    <a href="index.html" class="logo" aria-label="القسطل، الصفحة الرئيسية">
       <img src="assets/logo.webp" alt="شعار القسطل لإنتاج العصائر والمشروبات الغازية" width="698" height="198">
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about">من نحن</a></li>
-      <li><a href="products.html">المنتجات</a></li>
-      <li><a href="#brands">ماركاتنا</a></li>
-      <li><a href="#quality">الجودة</a></li>
-      <li><a href="#export">التصدير</a></li>
-      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">الوظائف</a></li>
+      <li><a href="about.html" data-nav="about">من نحن</a></li>
+      <li><a href="products.html" data-nav="products">المنتجات</a></li>
+      <li><a href="index.html#brands" data-nav="brands">ماركاتنا</a></li>
+      <li><a href="export.html" data-nav="export">التصدير</a></li>
+      <li><a href="https://www.linkedin.com/company/al-qastal-for-producing-juice-&amp;-carbonated-soft-drinks" target="_blank" rel="noopener">الوظائف</a></li>
     </ul>
     <div class="nav-end">
-      <a class="lang" href="#" lang="en" aria-label="English version">EN</a>
-      <a class="btn btn-primary" href="#contact">تواصل معنا</a>
+      <a class="btn btn-primary" href="contact.html">تواصل معنا</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="فتح القائمة"><i class="ph ph-list"></i></button>
     </div>
   </nav>
@@ -94,7 +91,7 @@
             <h3>كن أفضل ما يمكنك أن تكون</h3>
             <p>هذا شعارنا من أول يوم. نختار أفضل الفواكه، ونتابع كل مرحلة من الإنتاج حتى التوزيع، لنقدّم مشروباً مغذياً يليق بعيلتك كل يوم.</p>
           </div>
-          <span class="tag"><i class="ph ph-heart"></i>شاب، مبتكر، وصحي</span>
+          <a class="tag" href="about.html">اعرف قصتنا<i class="ph ph-arrow-left"></i></a>
         </div>
         <div class="tile stat reveal" style="--i:1"><i class="ph ph-calendar-blank"></i><span class="num">2007</span><span class="lbl">سنة التأسيس</span></div>
         <div class="tile stat orange reveal" style="--i:2"><i class="ph ph-users-three"></i><span class="num">+150</span><span class="lbl">موظف وموظفة</span></div>
@@ -181,9 +178,10 @@
           <li><i class="ph ph-map-pin"></i>اليمن</li>
           <li><i class="ph ph-map-pin"></i>قطر</li>
           <li><i class="ph ph-map-pin"></i>الضفة الغربية</li>
+          <li><i class="ph ph-map-pin"></i>السعودية</li>
           <li><i class="ph ph-plus"></i>أسواق أخرى</li>
         </ul>
-        <a class="btn btn-primary" href="#contact">تواصل معنا<i class="ph ph-arrow-left"></i></a>
+        <a class="btn btn-primary" href="export.html">معلومات التصدير<i class="ph ph-arrow-left"></i></a>
       </div>
     </div>
   </section>
@@ -212,41 +210,17 @@
 
   <!-- Contact -->
   <section class="sec" id="contact" style="padding-top:24px">
-    <div class="wrap contact-grid">
-      <div class="reveal">
-        <div class="sec-head" style="margin-bottom:0">
-          <h2>خلّينا نحكي</h2>
-          <p>للطلبات والتوزيع والتصدير، فريقنا جاهز يرد عليك.</p>
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>بدك تطلب، توزّع، أو تصدّر؟</h2>
+          <p>فريقنا جاهز يرد عليك خلال يوم عمل.</p>
         </div>
-        <ul class="info-list">
-          <li><span class="ic"><i class="ph ph-map-pin"></i></span><div><strong>المكتب الرئيسي</strong><span>طريق المطار، مدينة القسطل الصناعية، عمّان</span></div></li>
-          <li><span class="ic"><i class="ph ph-phone"></i></span><div><strong>الهاتف</strong><a href="tel:+96264716999" class="ltr">+962 6 471 6999</a><br><a href="tel:+96264716997" class="ltr">+962 6 471 6997</a></div></li>
-          <li><span class="ic"><i class="ph ph-whatsapp-logo"></i></span><div><strong>واتساب</strong><a href="https://wa.me/962775503636" target="_blank" rel="noopener" class="ltr">+962 77 550 3636</a></div></li>
-          <li><span class="ic"><i class="ph ph-envelope-simple"></i></span><div><strong>البريد الإلكتروني</strong><a href="mailto:mesef@alqastalfactory.com.jo" class="ltr">mesef@alqastalfactory.com.jo</a></div></li>
-        </ul>
-        <div class="map"><iframe title="موقع مصنع القسطل على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Qastal+Industrial+City+Amman+Jordan&output=embed"></iframe></div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="contact.html">تواصل معنا<i class="ph ph-arrow-left"></i></a>
+          <a class="btn btn-on-dark" href="tel:+96264716999"><i class="ph ph-phone"></i><span class="ltr">+962 6 471 6999</span></a>
+        </div>
       </div>
-
-      <form class="form reveal" id="contactForm" novalidate style="--i:1">
-        <h3>أرسل لنا رسالة</h3>
-        <p>منرد عليك خلال يوم عمل.</p>
-        <div class="row">
-          <div class="field"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" required><span class="err">اكتب اسمك لو سمحت.</span></div>
-          <div class="field"><label for="f-phone">رقم الهاتف</label><input id="f-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX" required pattern="[+0-9 ]{8,}"><span class="err">رقم الهاتف غير صحيح.</span></div>
-        </div>
-        <div class="field"><label for="f-email">البريد الإلكتروني</label><input id="f-email" name="email" type="email" dir="ltr" autocomplete="email"><span class="help">اختياري</span><span class="err">صيغة البريد غير صحيحة.</span></div>
-        <div class="field"><label for="f-topic">الموضوع</label>
-          <select id="f-topic" name="topic" required>
-            <option value="">اختر موضوع الرسالة</option>
-            <option>طلب منتجات</option>
-            <option>توزيع داخل الأردن</option>
-            <option>تصدير</option>
-            <option>استفسار عام</option>
-          </select><span class="err">اختر موضوعاً.</span></div>
-        <div class="field"><label for="f-msg">رسالتك</label><textarea id="f-msg" name="message" required minlength="10"></textarea><span class="err">اكتب رسالة من 10 أحرف على الأقل.</span></div>
-        <button class="btn btn-primary" type="submit" id="sendBtn"><i class="ph ph-paper-plane-tilt"></i><span>إرسال</span></button>
-        <div class="form-status" id="formStatus" role="status" aria-live="polite"><i class="ph-fill ph-check-circle"></i><span>وصلتنا رسالتك. شكراً إلك، منتواصل معك قريباً.</span></div>
-      </form>
     </div>
   </section>
 </main>
@@ -255,7 +229,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="#top" class="logo" aria-label="القسطل"><img src="assets/logo.webp" alt="شعار القسطل" width="698" height="198"></a>
+        <a href="index.html" class="logo" aria-label="القسطل"><img src="assets/logo.webp" alt="شعار القسطل" width="698" height="198"></a>
         <p>شركة القسطل لإنتاج العصائر والمشروبات الغازية. عمّان، الأردن منذ 2007.</p>
         <div class="socials">
           <a href="https://www.facebook.com/juicesfactory" target="_blank" rel="noopener" aria-label="فيسبوك"><i class="ph ph-facebook-logo"></i></a>
@@ -263,9 +237,9 @@
           <a href="https://wa.me/962775503636" target="_blank" rel="noopener" aria-label="واتساب"><i class="ph ph-whatsapp-logo"></i></a>
         </div>
       </div>
-      <div><h4>الشركة</h4><ul><li><a href="#about">من نحن</a></li><li><a href="#quality">الجودة</a></li><li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">الوظائف</a></li></ul></div>
-      <div><h4>المنتجات</h4><ul><li><a href="products.html">كل المنتجات</a></li><li><a href="#brands">ماركاتنا</a></li><li><a href="#sizes">الأحجام</a></li><li><a href="https://www.alqastalfactory.com.jo/storage/sliders/February2018/QastalCatalog.PDF" target="_blank" rel="noopener">الكتالوج</a></li></ul></div>
-      <div><h4>الشراكات</h4><ul><li><a href="#export">التصدير</a></li><li><a href="#contact">تواصل معنا</a></li></ul></div>
+      <div><h4>الشركة</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="about.html#standards">الجودة</a></li><li><a href="https://www.linkedin.com/company/al-qastal-for-producing-juice-&amp;-carbonated-soft-drinks" target="_blank" rel="noopener">الوظائف</a></li></ul></div>
+      <div><h4>المنتجات</h4><ul><li><a href="products.html">كل المنتجات</a></li><li><a href="products.html#private-label">العلامات الخاصة</a></li><li><a href="https://www.alqastalfactory.com.jo/storage/sliders/February2018/QastalCatalog.PDF" target="_blank" rel="noopener">الكتالوج</a></li></ul></div>
+      <div><h4>الشراكات</h4><ul><li><a href="export.html">التصدير</a></li><li><a href="export.html#shipping">سعات الشحن</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="yr">2026</span> القسطل للعصائر. جميع الحقوق محفوظة.</span><a href="#top">العودة للأعلى <i class="ph ph-arrow-up"></i></a></div>
   </div>
