@@ -2,7 +2,7 @@
 (() => {
   const pages = [...document.querySelectorAll('main[data-page]')];
   const keys = pages.map(p => p.dataset.page);
-  const navFor = { about: 'about', products: 'products', export: 'export' };
+  const navFor = { about: 'about', products: 'products', export: 'export', brands: 'brands' };
   let current = 'home';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

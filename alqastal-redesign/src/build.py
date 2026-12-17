@@ -32,6 +32,8 @@ PAGES = [
      "شركة القسطل لإنتاج العصائر والمشروبات الغازية، عمّان منذ 2007. ماركات باني، شير، توب فريش، دوميز، قسطل أوليفر، توب ريّان، إيجا.", None),
     ("products", "products.html", "منتجاتنا | القسطل لإنتاج العصائر والمشروبات",
      "تصفّح كل منتجات القسطل حسب الماركة والحجم والنكهة.", "products"),
+    ("brands", "brands.html", "ماركاتنا | القسطل لإنتاج العصائر والمشروبات",
+     "تعرّف على ماركات القسطل: باني، توب فريش، شير، قسطل أوليفر، توب ريّان، إيجا، دوميز، الراية، VIP World، توب ملاك وحليب باني.", "brands"),
     ("about", "about.html", "من نحن | القسطل لإنتاج العصائر والمشروبات",
      "قصة القسطل منذ 2007، رسالتنا ورؤيتنا، ومعايير الجودة التي نلتزم بها.", "about"),
     ("export", "export.html", "التصدير والشحن | القسطل لإنتاج العصائر والمشروبات",
@@ -46,7 +48,7 @@ def nav(active):
     items = [
         ("about", "about.html", "من نحن"),
         ("products", "products.html", "المنتجات"),
-        ("brands", "index.html#brands", "ماركاتنا"),
+        ("brands", "brands.html", "ماركاتنا"),
         ("export", "export.html", "التصدير"),
     ]
     cur = ' aria-current="page"'
@@ -84,7 +86,7 @@ FOOTER = f'''<footer class="footer">
         </div>
       </div>
       <div><h4>الشركة</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="about.html#standards">الجودة</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">الوظائف</a></li></ul></div>
-      <div><h4>المنتجات</h4><ul><li><a href="products.html">كل المنتجات</a></li><li><a href="products.html#private-label">العلامات الخاصة</a></li><li><a href="{CATALOG_PDF}" target="_blank" rel="noopener">الكتالوج</a></li></ul></div>
+      <div><h4>المنتجات</h4><ul><li><a href="products.html">كل المنتجات</a></li><li><a href="brands.html">ماركاتنا</a></li><li><a href="products.html#private-label">العلامات الخاصة</a></li><li><a href="{CATALOG_PDF}" target="_blank" rel="noopener">الكتالوج</a></li></ul></div>
       <div><h4>الشراكات</h4><ul><li><a href="export.html">التصدير</a></li><li><a href="export.html#shipping">سعات الشحن</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="yr">2026</span> القسطل للعصائر. جميع الحقوق محفوظة.</span><a href="#top">العودة للأعلى <i class="ph ph-arrow-up"></i></a></div>
@@ -116,7 +118,105 @@ def head(title, desc, extra_css="", font_links=True, inline_css=None):
 </head>'''
 
 
+BRANDS = [
+    # id, name, logo, campaign image, one-line description
+    ("bani", "باني", "brand-1", "campaign-10", "عصائر الفواكه للعيلة كلها، بثلاثة أحجام كرتون."),
+    ("topfresh", "توب فريش قسطل", "brand-2", "campaign-17", "كوكتيلات فواكه منعشة، من الليمون والنعنع حتى الكولا."),
+    ("share", "شير", "brand-3", "campaign-14", "عبوة بحجم الشنطة، رفيقة المدرسة والطلعات."),
+    ("oliver", "قسطل أوليفر", "brand-4", "campaign-15", "نكتار بطعم البستان، بستّ نكهات."),
+    ("rayyan", "توب ريّان", "brand-6", "campaign-16", "حمضيات وفواكه بطعم قوي، بحجمين."),
+    ("dumez", "دوميز", "brand-5", "campaign-12", "منتقى من أجود الفواكه، بقناني زجاجية."),
+    ("aejah", "إيجا", "brand-7", None, "نكهات الفواكه الحمراء والفراولة والتفاح."),
+    ("malak", "توب ملاك", None, "campaign-3", "نكتار البرتقال والمانجا والجوافة."),
+    ("raya", "الراية", None, None, "تشكيلة نكهات فواكه بعبوة 200 مل."),
+    ("vip", "VIP World", None, None, "مشروبات فواكه منكّهة بألوان مرحة."),
+    ("milk", "حليب باني المنكّه", None, None, "حليب بالشوكولاتة والفراولة والموز، وحليب للشاي."),
+    ("private", "علامات خاصة", None, None, "ماركات ننتجها لشركائنا بأسمائهم."),
+]
+TINTS = ["#ffe3c2", "#dff0cf", "#ffd9df", "#e6dcf5", "#fff0b8"]
+
+
+def brands_page():
+    cat = json.loads(catalog_json())
+    used_flavor = lambda p: p["flavor"] != "other"
+    cards = []
+    for i, (bid, name, logo, photo, line) in enumerate(BRANDS):
+        items = [p for p in cat if p["brand"] == bid]
+        sizes = sorted({p["size"] for p in items})
+        flavors = []
+        for p in items:
+            if used_flavor(p) and p["name"] not in flavors:
+                flavors.append(p["name"])
+        shown = []
+        for p in items:
+            if p["name"] not in [q["name"] for q in shown]:
+                shown.append(p)
+        if photo:
+            media = f'<img class="photo" src="assets/{photo}.webp" alt="حملة {name}" loading="lazy">'
+        else:
+            imgs = "".join(f'<img src="{p["img"]}" alt="" loading="lazy">' for p in shown[:5])
+            media = f'<div class="bstage" style="--tint:{TINTS[i % len(TINTS)]}">{imgs}</div>'
+        mark = (f'<span class="mark"><img src="assets/{logo}.webp" alt="{name}"></span>' if logo
+                else f'<span class="mark text">{name}</span>')
+        thumbs = "".join(f'<img src="{p["img"]}" alt="{name} {p["name"]}" loading="lazy">' for p in shown[:4]) if photo else ""
+        flav = "، ".join(flavors[:6]) + (" وغيرها" if len(flavors) > 6 else "")
+        href = "products.html#private-label" if bid == "private" else f"products.html#{bid}"
+        wide = " wide" if i < 2 else (" full" if bid == "private" else "")
+        cards.append(f'''        <article class="bcard reveal{wide}" id="brand-{bid}" style="--i:{i % 3}">
+          <div class="bmedia">{media}{mark}</div>
+          <div class="bbody">
+            <h2>{name}</h2>
+            <p>{line}</p>
+            <ul class="bmeta">
+              <li><i class="ph ph-package"></i>{len(items)} منتج</li>
+              <li><i class="ph ph-ruler"></i>{"، ".join(str(x) for x in sizes)} مل</li>
+            </ul>
+            {f'<p class="flav">{flav}</p>' if flav else ''}
+            <div class="bfoot">
+              {f'<div class="thumbs">{thumbs}</div>' if thumbs else '<span></span>'}
+              <a class="more" href="{href}">كل المنتجات<i class="ph ph-arrow-left"></i></a>
+            </div>
+          </div>
+        </article>''')
+    logos = "".join(f'<a href="#brand-{b[0]}"><img src="assets/{b[2]}.webp" alt="{b[1]}"></a>' for b in BRANDS if b[2])
+    return f'''<main>
+  <section class="split-hero brands-hero">
+    <div class="wrap grid2">
+      <div>
+        <nav class="crumbs reveal" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><i class="ph ph-caret-left"></i><span aria-current="page">ماركاتنا</span></nav>
+        <h1 class="reveal" style="--i:1">ماركاتنا</h1>
+        <p class="lead reveal" style="--i:2">{len(BRANDS) - 1} ماركة عصير وحليب، وكل وحدة إلها طعمها وشخصيتها.</p>
+        <div class="actions reveal" style="--i:3"><a class="btn btn-primary" href="products.html">تصفّح المنتجات<i class="ph ph-arrow-left"></i></a></div>
+      </div>
+      <div class="logo-wall reveal" style="--i:2">{logos}</div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="كل الماركات">
+    <div class="bgrid">
+{chr(10).join(cards)}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>بدك ماركتك الخاصة؟</h2>
+          <p>بنصنّع عصير يحمل اسمك، من الوصفة للعبوة.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="contact.html">تواصل معنا<i class="ph ph-arrow-left"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>'''
+
+
 def page_body(key):
+    if key == "brands":
+        return brands_page()
     return (SRC / "pages" / f"{key}.html").read_text(encoding="utf-8").strip()
 
 
