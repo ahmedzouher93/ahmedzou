@@ -66,6 +66,7 @@ def nav(active):
       <li><a href="{LINKEDIN}" target="_blank" rel="noopener">الوظائف</a></li>
     </ul>
     <div class="nav-end">
+      <button type="button" class="lang" aria-label="English"><i class="ph ph-globe-simple"></i><span>EN</span></button>
       <a class="btn btn-primary" href="contact.html">تواصل معنا</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="فتح القائمة"><i class="ph ph-list"></i></button>
     </div>
