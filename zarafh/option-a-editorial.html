@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZARAFH — Option A · Editorial Monochrome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0b0b0b;--paper:#fff;--mute:#8a8a8a;--line:#e6e6e6;--serif:'Bodoni Moda',serif;--sans:'Inter',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-transform:inherit;letter-spacing:inherit}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+
+  /* HEADER */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:auto 1fr auto;align-items:start;padding:22px 28px;color:#fff;pointer-events:none;transition:background .4s,color .4s}
+  header>*{pointer-events:auto}
+  .burger{display:flex;flex-direction:column;gap:6px;padding:6px 0;width:28px}
+  .burger span{height:1px;background:currentColor;display:block}
+  .logo{font-family:var(--serif);font-weight:400;font-size:clamp(54px,11vw,168px);line-height:.8;letter-spacing:-.02em;text-transform:uppercase;margin-left:28px;transition:font-size .4s ease}
+  header.small .logo{font-size:40px}
+  header.small{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+  .tools{display:flex;gap:26px;align-items:center;padding-top:6px}
+  .tools .search{border-bottom:1px solid currentColor;padding:2px 60px 4px 0}
+
+  /* HERO SLIDER (vertical snap) */
+  .hero{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;position:relative}
+  .slide{height:100vh;scroll-snap-align:start;position:relative;overflow:hidden}
+  .slide img{transform:scale(1.04);transition:transform 6s ease}
+  .slide.in img{transform:scale(1)}
+  .slide::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),transparent 30%,transparent 60%,rgba(0,0,0,.4))}
+  .slide .cap{z-index:2;position:absolute;left:28px;bottom:36px;color:#fff;max-width:420px}
+  .slide .cap h2{font-family:var(--serif);font-weight:400;text-transform:none;font-size:42px;letter-spacing:0;line-height:1.05;margin-bottom:14px}
+  .slide .cap a{border-bottom:1px solid #fff;padding-bottom:3px}
+  .tabs{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:40;display:flex;gap:28px;color:#fff;transition:opacity .3s}
+  .tabs button{opacity:.55;padding-bottom:4px;border-bottom:1px solid transparent}
+  .tabs button.on{opacity:1;border-color:currentColor}
+  .counter{position:fixed;right:28px;bottom:30px;z-index:40;color:#fff;transition:opacity .3s;font-variant-numeric:tabular-nums}
+
+  /* SECTIONS */
+  section.block{padding:110px 28px}
+  .eyebrow{color:var(--mute);margin-bottom:16px}
+  .title{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:clamp(34px,5vw,72px);line-height:1}
+  .row{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;gap:20px;flex-wrap:wrap}
+  .filters{display:flex;gap:22px}
+  .filters button{color:var(--mute)}
+  .filters button.on{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 14px}
+  .card{position:relative;margin-bottom:26px}
+  .card .ph{aspect-ratio:3/4;position:relative;overflow:hidden;background:#f3f3f3}
+  .card .ph img{position:absolute;inset:0;transition:opacity .5s}
+  .card .ph img+img{opacity:0}
+  .card:hover .ph img+img{opacity:1}
+  .card .add{position:absolute;right:10px;bottom:10px;width:30px;height:30px;background:#fff;display:grid;place-items:center;font-size:16px;opacity:0;transition:.25s}
+  .card:hover .add{opacity:1}
+  .card .sizes{position:absolute;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:center;gap:4px;padding:10px;transform:translateY(100%);transition:.3s}
+  .card.pick .sizes{transform:none}
+  .card .sizes button{padding:6px 10px;border:1px solid var(--line)}
+  .card .sizes button:hover{border-color:var(--ink)}
+  .meta{display:flex;justify-content:space-between;padding-top:10px;font-size:11px}
+  .meta .new{color:var(--mute)}
+  .card.wide{grid-column:span 2}
+  .card.wide .ph{aspect-ratio:auto;height:calc(100% - 30px)}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+  .split .txt{display:flex;flex-direction:column;justify-content:center;padding:60px 8vw}
+  .split .txt p{text-transform:none;letter-spacing:0;font-size:15px;line-height:1.7;color:#444;margin:26px 0 34px;max-width:420px}
+  .btn{display:inline-block;border:1px solid var(--ink);padding:14px 34px;transition:.25s;align-self:flex-start}
+  .btn:hover{background:var(--ink);color:#fff}
+
+  .marquee{border-block:1px solid var(--ink);overflow:hidden;white-space:nowrap;padding:18px 0}
+  .marquee div{display:inline-block;animation:mq 28s linear infinite;font-family:var(--serif);text-transform:none;font-size:30px;letter-spacing:0}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  .news{text-align:center;padding:120px 28px}
+  .news form{display:flex;max-width:460px;margin:30px auto 0;border-bottom:1px solid var(--ink)}
+  .news input{flex:1;border:0;outline:0;padding:12px 0;font:inherit;letter-spacing:inherit}
+
+  footer{padding:60px 28px 30px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  footer h4{font-weight:500;margin-bottom:16px}
+  footer li{list-style:none;margin-bottom:10px;color:#555}
+  .bigmark{font-family:var(--serif);font-size:22vw;line-height:.75;text-align:center;letter-spacing:-.03em;overflow:hidden;padding-bottom:10px}
+
+  /* DRAWERS */
+  .veil{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.35s;z-index:80}
+  .veil.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;bottom:0;width:min(420px,92vw);background:#fff;z-index:90;transition:transform .45s cubic-bezier(.7,0,.2,1);padding:28px;display:flex;flex-direction:column}
+  .drawer.left{left:0;transform:translateX(-100%)}
+  .drawer.right{right:0;transform:translateX(100%)}
+  .drawer.on{transform:none}
+  .drawer .x{align-self:flex-end;font-size:20px}
+  .cats{display:flex;gap:22px;margin:30px 0 40px}
+  .cats button{color:var(--mute)}
+  .cats button.on{color:var(--ink);border-bottom:1px solid}
+  .menu li{list-style:none;margin-bottom:14px}
+  .menu li a:hover{text-decoration:underline}
+  .menu li.hl{font-weight:500}
+  .bag-items{flex:1;overflow:auto;margin-top:20px}
+  .bag-item{display:grid;grid-template-columns:80px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .bag-item img{height:106px}
+  .bag-foot{border-top:1px solid var(--ink);padding-top:16px}
+  .bag-foot .btn{width:100%;text-align:center;background:var(--ink);color:#fff;margin-top:14px}
+  .toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-80px);background:var(--ink);color:#fff;padding:12px 22px;z-index:100;transition:.35s}
+  .toast.on{transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .card.wide{grid-column:span 2}
+    .split{grid-template-columns:1fr}
+    .split .img{height:70vh}
+    footer{grid-template-columns:1fr 1fr}
+    .tools .search{display:none}
+    .logo{margin-left:16px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <button class="burger" aria-label="Menu" onclick="openD('menu')"><span></span><span></span></button>
+  <a href="#" class="logo">Zarafh</a>
+  <div class="tools">
+    <a class="search" href="#">Search</a>
+    <a href="#">Log in</a>
+    <button onclick="openD('bag')">Bag (<span id="bagN">0</span>)</button>
+  </div>
+</header>
+
+<div class="hero" id="hero">
+  <div class="slide"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=2000&q=80" alt="Woman collection"><div class="cap"><p class="eyebrow" style="color:#fff">Woman · AW26</p><h2>The quiet line.<br>Tailoring, softened.</h2><a href="#shop">Shop now</a></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=2000&q=80" alt="Man collection"><div class="cap"><p class="eyebrow" style="color:#fff">Man · New in</p><h2>Structured<br>essentials.</h2><a href="#shop">Discover</a></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=2000&q=80" alt="Edition"><div class="cap"><p class="eyebrow" style="color:#fff">Edition 01</p><h2>Neutral tones,<br>made in Amman.</h2><a href="#story">Read the story</a></div></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=2000&q=80" alt="Evening"><div class="cap"><p class="eyebrow" style="color:#fff">Evening</p><h2>After dark.</h2><a href="#shop">Shop the edit</a></div></div>
+</div>
+<nav class="tabs" id="tabs"><button class="on" data-i="0">Woman</button><button data-i="1">Man</button><button data-i="2">Edition</button><button data-i="3">Evening</button></nav>
+<div class="counter" id="ctr">01 / 04</div>
+
+<div class="marquee"><div>New collection — Free delivery in Jordan over 50 JOD — Returns within 30 days — New collection — Free delivery in Jordan over 50 JOD — Returns within 30 days — </div></div>
+
+<section class="block" id="shop">
+  <div class="row">
+    <div><p class="eyebrow">New in</p><h2 class="title">This week</h2></div>
+    <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="w">Woman</button><button data-f="m">Man</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="split" id="story">
+  <div class="img"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=80" alt="Atelier"></div>
+  <div class="txt">
+    <p class="eyebrow">The atelier</p>
+    <h2 class="title">Less noise.<br>Better cloth.</h2>
+    <p>Every Zarafh piece starts with the fabric: heavy linen, washed wool and cotton poplin, cut in small runs. Clean lines you can wear for years, not seasons.</p>
+    <a class="btn" href="#shop">Explore the collection</a>
+  </div>
+</section>
+
+<section class="news">
+  <p class="eyebrow">Newsletter</p>
+  <h2 class="title">First to know.</h2>
+  <form onsubmit="event.preventDefault();toast('Thank you for subscribing');this.reset()"><input type="email" placeholder="Email address" required><button>Join →</button></form>
+</section>
+
+<footer>
+  <div><h4>Help</h4><ul><li>Shipping</li><li>Returns</li><li>Size guide</li><li>Contact</li></ul></div>
+  <div><h4>Company</h4><ul><li>About Zarafh</li><li>Stores</li><li>Careers</li></ul></div>
+  <div><h4>Follow</h4><ul><li>Instagram</li><li>TikTok</li><li>Pinterest</li></ul></div>
+  <div><h4>Jordan</h4><ul><li>English / العربية</li><li>JOD</li></ul></div>
+</footer>
+<div class="bigmark">ZARAFH</div>
+
+<div class="veil" id="veil" onclick="closeD()"></div>
+<aside class="drawer left" id="menu">
+  <button class="x" onclick="closeD()">✕</button>
+  <div class="cats" id="cats"><button class="on" data-c="w">Woman</button><button data-c="m">Man</button><button data-c="k">Kids</button></div>
+  <ul class="menu" id="menuList"></ul>
+</aside>
+<aside class="drawer right" id="bag">
+  <button class="x" onclick="closeD()">✕</button>
+  <h3 style="font-weight:500">Shopping bag</h3>
+  <div class="bag-items" id="bagItems"></div>
+  <div class="bag-foot"><div class="meta" style="font-size:12px"><span>Total</span><span id="bagTotal">0.00 JOD</span></div><a class="btn" href="#">Continue</a></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const U=id=>`https://images.unsplash.com/${id}?w=800&q=80`;
+const P=[
+ {n:'Linen blend blazer',p:79.9,g:'w',a:'photo-1509631179647-0177331693ae',b:'photo-1496747611176-843222e1e57c',wide:true},
+ {n:'Wool overshirt',p:59.9,g:'m',a:'photo-1507679799987-c73779587ccf',b:'photo-1552374196-1ab2a1c593e8'},
+ {n:'Satin midi dress',p:65.9,g:'w',a:'photo-1539109136881-3be0616acf4b',b:'photo-1485968579580-b6d095142e6e'},
+ {n:'Relaxed fit suit',p:119,g:'m',a:'photo-1594633312681-425c7b97ccd1',b:'photo-1617137968427-85924c800a22'},
+ {n:'Knit polo top',p:35.9,g:'w',a:'photo-1529139574466-a303027c1d8b',b:'photo-1515886657613-9f3515b0c78f'},
+ {n:'Cotton shirt',p:39.9,g:'m',a:'photo-1503342217505-b0a15ec3261c',b:'photo-1552374196-1ab2a1c593e8'},
+ {n:'Trench coat',p:99.9,g:'w',a:'photo-1475180098004-ca77a66827be',b:'photo-1544022613-e87ca75a784a'},
+ {n:'Pleated trousers',p:45.9,g:'w',a:'photo-1434389677669-e08b4cac3105',b:'photo-1581044777550-4cfa60707c03'},
+ {n:'Leather tote',p:69.9,g:'w',a:'photo-1551232864-3f0890e580d9',b:'photo-1487222477894-8943e31ef7b2'},
+];
+const grid=document.getElementById('grid');
+function render(f='all'){
+  grid.innerHTML=P.map((x,i)=>(f==='all'||x.g===f)?`<article class="card ${x.wide&&f==='all'?'wide':''}" data-i="${i}">
+   <div class="ph"><img src="${U(x.a)}" alt="${x.n}" loading="lazy"><img src="${U(x.b)}" alt="" loading="lazy">
+   <button class="add" onclick="this.closest('.card').classList.toggle('pick')">+</button>
+   <div class="sizes">${['XS','S','M','L','XL'].map(s=>`<button onclick="add(${i},'${s}')">${s}</button>`).join('')}</div></div>
+   <div class="meta"><span>${x.n}</span><span>${x.p.toFixed(2)} JOD</span></div><div class="meta new">${i<3?'New':''}</div></article>`:'').join('');
+}
+render();
+document.getElementById('filters').onclick=e=>{if(!e.target.dataset.f)return;[...e.currentTarget.children].forEach(b=>b.classList.toggle('on',b===e.target));render(e.target.dataset.f)};
+
+/* hero */
+const hero=document.getElementById('hero'),slides=[...hero.children],tabs=[...document.querySelectorAll('#tabs button')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=slides.indexOf(e.target);e.target.classList.add('in');tabs.forEach((t,j)=>t.classList.toggle('on',i===j));document.getElementById('ctr').textContent=`0${i+1} / 0${slides.length}`}}),{root:hero,threshold:.6});
+slides.forEach(s=>io.observe(s));
+tabs.forEach(t=>t.onclick=()=>slides[t.dataset.i].scrollIntoView({behavior:'smooth'}));
+const fixed=[document.getElementById('tabs'),document.getElementById('ctr')];
+addEventListener('scroll',()=>{const y=scrollY>innerHeight*.85;document.getElementById('hdr').classList.toggle('small',y);fixed.forEach(el=>el.style.opacity=y?0:1)});
+
+/* menu */
+const M={w:['New in','Best sellers','Blazers','Dresses','Shirts','Trousers','Knitwear','Coats','Bags','Shoes','Edition 01'],m:['New in','Suits','Shirts','Trousers','Overshirts','Knitwear','Shoes','Accessories'],k:['Girl','Boy','Baby','Back to school']};
+function menu(c){document.getElementById('menuList').innerHTML=M[c].map((x,i)=>`<li class="${i<2?'hl':''}"><a href="#shop" onclick="closeD()">${x}</a></li>`).join('')}
+menu('w');
+document.getElementById('cats').onclick=e=>{if(!e.target.dataset.c)return;[...e.currentTarget.children].forEach(b=>b.classList.toggle('on',b===e.target));menu(e.target.dataset.c)};
+
+/* bag */
+const bag=[];
+function add(i,s){bag.push({...P[i],s});document.querySelector(`.card[data-i="${i}"]`).classList.remove('pick');drawBag();toast(`${P[i].n} · ${s} added`)}
+function drawBag(){document.getElementById('bagN').textContent=bag.length;
+ document.getElementById('bagItems').innerHTML=bag.length?bag.map((x,k)=>`<div class="bag-item"><img src="${U(x.a)}" alt=""><div>${x.n}<br><span style="color:#8a8a8a">Size ${x.s}</span></div><div style="text-align:right">${x.p.toFixed(2)}<br><button style="color:#8a8a8a;margin-top:8px" onclick="bag.splice(${k},1);drawBag()">Remove</button></div></div>`).join(''):'<p style="color:#8a8a8a;margin-top:30px">Your bag is empty</p>';
+ document.getElementById('bagTotal').textContent=bag.reduce((a,x)=>a+x.p,0).toFixed(2)+' JOD'}
+drawBag();
+function openD(id){document.getElementById(id).classList.add('on');document.getElementById('veil').classList.add('on')}
+function closeD(){document.querySelectorAll('.drawer,.veil').forEach(e=>e.classList.remove('on'))}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
+addEventListener('keydown',e=>e.key==='Escape'&&closeD());
+</script>
+</body>
+</html>

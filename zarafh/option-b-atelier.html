@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZARAFH — الخيار ب · أتيليه رملي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--sand:#efe9e1;--stone:#d9cfc2;--clay:#8b6f5a;--ink:#1d1a17;--mute:#7d746b;--line:#d8cfc4;--lat:'Cormorant Garamond',serif;--ar:'IBM Plex Sans Arabic',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--ar);background:var(--sand);color:var(--ink);font-size:14px;font-weight:300}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  .lat{font-family:var(--lat)}
+
+  .announce{background:var(--ink);color:var(--sand);text-align:center;padding:9px;font-size:12px;letter-spacing:.02em}
+  header{position:sticky;top:0;z-index:50;background:rgba(239,233,225,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 36px}
+  .bar .start{display:flex;gap:22px;align-items:center}
+  .bar .end{display:flex;gap:22px;justify-content:flex-end;align-items:center}
+  .logo{font-family:var(--lat);font-weight:300;font-size:38px;letter-spacing:.42em;margin-left:-.42em;direction:ltr}
+  .ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3}
+  .badge{position:relative}
+  .badge i{position:absolute;top:-6px;left:-8px;background:var(--clay);color:#fff;font-style:normal;font-size:10px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+  nav.main{display:flex;justify-content:center;gap:38px;padding:0 0 14px;font-size:13px}
+  nav.main a{position:relative;padding-bottom:4px}
+  nav.main a::after{content:'';position:absolute;inset:auto 0 0 0;height:1px;background:var(--ink);transform:scaleX(0);transition:.3s}
+  nav.main a:hover::after,nav.main a.on::after{transform:none}
+  nav.main a.sale{color:var(--clay)}
+
+  /* mega menu */
+  .mega{position:absolute;inset:100% 0 auto 0;background:var(--sand);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:40px;padding:36px 60px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:.3s}
+  header:has(.has-mega:hover) .mega,.mega:hover{opacity:1;pointer-events:auto;transform:none}
+  .mega h5{font-weight:500;margin-bottom:14px;font-size:13px}
+  .mega li{list-style:none;margin-bottom:9px;color:var(--mute)}
+  .mega li:hover{color:var(--ink)}
+  .mega .feat{height:220px;position:relative}
+  .mega .feat span{position:absolute;bottom:14px;right:14px;color:#fff;font-weight:500}
+
+  /* hero triptych */
+  .hero{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;height:calc(100vh - 130px);min-height:560px;padding:6px}
+  .hero .p{position:relative;overflow:hidden}
+  .hero .p img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .hero .p:hover img{transform:scale(1.05)}
+  .hero .p::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 45%)}
+  .hero .lbl{position:absolute;z-index:2;bottom:30px;right:30px;color:#fff}
+  .hero .lbl small{display:block;opacity:.8;margin-bottom:6px;font-size:12px}
+  .hero .lbl b{font-weight:400;font-size:22px}
+  .hero .main .lbl b{font-family:var(--lat);font-weight:300;font-size:clamp(48px,6vw,92px);line-height:.9;display:block;direction:ltr;text-align:right}
+  .hero .main .lbl .cta{display:inline-block;margin-top:18px;background:var(--sand);color:var(--ink);padding:12px 28px;font-size:13px}
+
+  section{padding:96px 36px}
+  .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:36px;gap:20px;flex-wrap:wrap}
+  .kicker{color:var(--clay);font-size:12px;margin-bottom:10px;letter-spacing:.04em}
+  h2{font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1.15}
+  h2 em{font-family:var(--lat);font-style:italic;font-weight:300}
+  .link{border-bottom:1px solid var(--ink);padding-bottom:3px;font-size:13px}
+
+  /* categories rail */
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+  .rail a{scroll-snap-align:start}
+  .rail .ph{aspect-ratio:4/5;overflow:hidden;border-radius:2px}
+  .rail .ph img{transition:transform .8s}
+  .rail a:hover .ph img{transform:scale(1.06)}
+  .rail p{margin-top:12px;display:flex;justify-content:space-between}
+  .rail p span{color:var(--mute);font-size:12px}
+
+  /* products */
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chips button{border:1px solid var(--line);padding:8px 18px;border-radius:40px;font-size:13px;transition:.2s}
+  .chips button.on,.chips button:hover{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 18px}
+  .prod .ph{aspect-ratio:3/4;position:relative;overflow:hidden;background:var(--stone)}
+  .prod .ph img{position:absolute;inset:0;transition:opacity .5s,transform 1s}
+  .prod .ph img.b{opacity:0}
+  .prod:hover .ph img.b{opacity:1}
+  .prod .tag{position:absolute;top:12px;right:12px;background:var(--sand);padding:4px 10px;font-size:11px;z-index:2}
+  .prod .fav{position:absolute;top:10px;left:10px;z-index:2;width:34px;height:34px;display:grid;place-items:center}
+  .prod .fav.on svg{fill:var(--clay);stroke:var(--clay)}
+  .prod .qv{position:absolute;inset:auto 12px 12px 12px;background:rgba(239,233,225,.95);padding:12px;text-align:center;font-size:13px;transform:translateY(130%);transition:.35s;z-index:2}
+  .prod:hover .qv{transform:none}
+  .prod h3{font-weight:400;font-size:14px;margin-top:14px}
+  .prod .pr{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .prod .pr b{font-weight:500}
+  .sw{display:flex;gap:6px}
+  .sw i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+
+  /* lookbook */
+  .look{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--ink);color:var(--sand);padding:0}
+  .look .img{min-height:90vh;position:relative}
+  .look .hot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--sand);border:6px solid rgba(255,255,255,.35);background-clip:padding-box;cursor:pointer;animation:pulse 2s infinite}
+  .look .hot span{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:var(--sand);color:var(--ink);white-space:nowrap;padding:8px 14px;font-size:12px;opacity:0;pointer-events:none;transition:.25s}
+  .look .hot:hover span{opacity:1}
+  @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(239,233,225,.15)}}
+  .look .txt{padding:80px 7vw;display:flex;flex-direction:column;justify-content:center}
+  .look .txt h2{font-size:clamp(34px,4.4vw,64px)}
+  .look .txt p{color:#bfb5aa;line-height:1.9;margin:24px 0 36px;max-width:440px}
+  .btn{display:inline-block;padding:15px 38px;background:var(--sand);color:var(--ink);align-self:flex-start;transition:.25s}
+  .btn:hover{background:var(--clay);color:#fff}
+  .btn.dark{background:var(--ink);color:var(--sand)}
+
+  .perks{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:0}
+  .perks div{padding:36px 30px;border-left:1px solid var(--line)}
+  .perks div:last-child{border-left:0}
+  .perks b{display:block;font-weight:500;margin-bottom:6px}
+  .perks span{color:var(--mute);font-size:13px}
+
+  .news{text-align:center}
+  .news form{display:flex;max-width:520px;margin:28px auto 0;gap:10px}
+  .news input{flex:1;border:1px solid var(--line);background:transparent;padding:14px 16px;font:inherit;outline:0}
+  .news input:focus{border-color:var(--ink)}
+
+  footer{background:var(--stone);padding:70px 36px 24px}
+  .fcols{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px}
+  footer h5{font-weight:500;margin-bottom:16px}
+  footer li{list-style:none;margin-bottom:10px;color:#5d554d}
+  footer .logo{font-size:30px;margin:0 0 14px}
+  .fbot{display:flex;justify-content:space-between;margin-top:56px;padding-top:20px;border-top:1px solid #c7bbad;color:#5d554d;font-size:12px}
+
+  /* modal + cart */
+  .veil{position:fixed;inset:0;background:rgba(29,26,23,.4);opacity:0;pointer-events:none;transition:.35s;z-index:80}
+  .veil.on{opacity:1;pointer-events:auto}
+  .modal{position:fixed;left:50%;top:50%;width:min(940px,94vw);max-height:90vh;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.35s;z-index:90;background:var(--sand);display:grid;grid-template-columns:1fr 1fr}
+  .modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+  .modal .mi{aspect-ratio:3/4}
+  .modal .md{padding:44px 40px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+  .modal .md h3{font-weight:400;font-size:24px}
+  .sizes{display:flex;gap:8px}
+  .sizes button{width:46px;height:42px;border:1px solid var(--line)}
+  .sizes button.on{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+  .x{position:absolute;top:14px;left:16px;font-size:20px;z-index:3}
+  .cart{position:fixed;top:0;bottom:0;left:0;width:min(420px,92vw);background:var(--sand);z-index:90;transform:translateX(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1);padding:30px;display:flex;flex-direction:column}
+  .cart.on{transform:none}
+  .citems{flex:1;overflow:auto;margin-top:18px}
+  .ci{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .ci img{height:100px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:var(--sand);padding:13px 24px;z-index:100;transition:.35s}
+  .toast.on{transform:translate(-50%,0)}
+  .reveal{opacity:0;transform:translateY(24px);transition:1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    nav.main{gap:20px;overflow-x:auto;justify-content:flex-start;padding:0 20px 12px}
+    .bar{padding:14px 18px}.logo{font-size:28px}
+    .hero{grid-template-columns:1fr 1fr;height:auto}
+    .hero .main{grid-column:span 2;height:70vh}.hero .p:not(.main){height:46vh}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .look,.modal{grid-template-columns:1fr}.look .img{min-height:70vh}
+    .modal .mi{display:none}
+    .perks{grid-template-columns:1fr 1fr}
+    .fcols{grid-template-columns:1fr 1fr}
+    section{padding:70px 18px}
+    .bar .start a.t{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">توصيل مجاني داخل الأردن للطلبات فوق 50 دينار · إرجاع خلال 30 يوم</div>
+
+<header>
+  <div class="bar">
+    <div class="start">
+      <button aria-label="بحث"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <a class="t" href="#">المتاجر</a>
+      <a class="t lat" href="#" style="font-size:16px">English</a>
+    </div>
+    <a href="#" class="logo">ZARAFH</a>
+    <div class="end">
+      <a href="#" aria-label="حسابي"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a href="#" class="badge" aria-label="المفضلة"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><i id="favN">0</i></a>
+      <button class="badge" onclick="openCart()" aria-label="السلة"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="cartN">0</i></button>
+    </div>
+  </div>
+  <nav class="main">
+    <a href="#new" class="on">جديدنا</a>
+    <a href="#" class="has-mega">نساء</a>
+    <a href="#" class="has-mega">رجال</a>
+    <a href="#">أطفال</a>
+    <a href="#look">مجموعة الخريف</a>
+    <a href="#">إكسسوارات</a>
+    <a href="#" class="sale">تخفيضات</a>
+  </nav>
+  <div class="mega">
+    <div><h5>ملابس</h5><ul><li>بليزرات</li><li>فساتين</li><li>قمصان</li><li>بناطيل</li><li>معاطف</li></ul></div>
+    <div><h5>مختارات</h5><ul><li>الأكثر مبيعاً</li><li>إطلالات العمل</li><li>الكتان</li><li>سهرة</li></ul></div>
+    <div><h5>إكسسوارات</h5><ul><li>حقائب</li><li>أحذية</li><li>أوشحة</li><li>مجوهرات</li></ul></div>
+    <a class="feat" href="#look"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80" alt=""><span>اكتشفي مجموعة الخريف ←</span></a>
+  </div>
+</header>
+
+<div class="hero">
+  <a class="p main" href="#new"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1600&q=80" alt="مجموعة خريف 2026"><div class="lbl"><small>مجموعة خريف · شتاء 2026</small><b>Sand &amp;<br>Silence</b><span class="cta">تسوّقي الآن</span></div></a>
+  <a class="p" href="#new"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=1000&q=80" alt="رجال"><div class="lbl"><small>رجال</small><b>تفصيل هادئ</b></div></a>
+  <a class="p" href="#new"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000&q=80" alt="سهرة"><div class="lbl"><small>نساء</small><b>إطلالات السهرة</b></div></a>
+</div>
+
+<section>
+  <div class="head reveal"><div><p class="kicker">تسوّق حسب الفئة</p><h2>كل ما تحتاجه، <em>beautifully simple</em></h2></div><a class="link" href="#">عرض الكل</a></div>
+  <div class="rail reveal">
+    <a href="#"><div class="ph"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700&q=80" alt=""></div><p>بليزرات <span>24 قطعة</span></p></a>
+    <a href="#"><div class="ph"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=700&q=80" alt=""></div><p>فساتين <span>38 قطعة</span></p></a>
+    <a href="#"><div class="ph"><img src="https://images.unsplash.com/photo-1475180098004-ca77a66827be?w=700&q=80" alt=""></div><p>معاطف <span>16 قطعة</span></p></a>
+    <a href="#"><div class="ph"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700&q=80" alt=""></div><p>رجال <span>52 قطعة</span></p></a>
+    <a href="#"><div class="ph"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?w=700&q=80" alt=""></div><p>حقائب <span>19 قطعة</span></p></a>
+  </div>
+</section>
+
+<section id="new" style="padding-top:20px">
+  <div class="head reveal"><div><p class="kicker">وصل حديثاً</p><h2>قطع الأسبوع</h2></div>
+    <div class="chips" id="chips"><button class="on" data-f="all">الكل</button><button data-f="w">نساء</button><button data-f="m">رجال</button><button data-f="a">إكسسوارات</button></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="look" id="look">
+  <div class="img">
+    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&q=80" alt="لوك بوك">
+    <div class="hot" style="top:34%;right:46%" onclick="qv(6)"><span>معطف ترنش · 99.90</span></div>
+    <div class="hot" style="top:62%;right:58%" onclick="qv(7)"><span>بنطال بكسرات · 45.90</span></div>
+  </div>
+  <div class="txt reveal">
+    <p class="kicker" style="color:#c9a98e">لوك بوك · العدد 01</p>
+    <h2>ألوان الرمل،<br><em>made in Amman</em></h2>
+    <p>مجموعة مستوحاة من صحراء وادي رم: كتان ثقيل، صوف مغسول وقصّات نظيفة تدوم لسنوات. اضغط على النقاط في الصورة لتسوّق الإطلالة.</p>
+    <a class="btn" href="#new">تسوّق الإطلالة</a>
+  </div>
+</section>
+
+<div class="perks">
+  <div><b>توصيل مجاني</b><span>للطلبات فوق 50 د.أ داخل الأردن</span></div>
+  <div><b>إرجاع سهل</b><span>خلال 30 يوماً من الاستلام</span></div>
+  <div><b>الدفع عند الاستلام</b><span>أو بالبطاقة وكليك</span></div>
+  <div><b>تغليف هدايا</b><span>مجاني مع كل طلب</span></div>
+</div>
+
+<section class="news reveal">
+  <p class="kicker">النشرة البريدية</p>
+  <h2>كوني أول من يعرف <em>— first access</em></h2>
+  <form onsubmit="event.preventDefault();toast('شكراً لاشتراكك ✓');this.reset()"><input type="email" placeholder="بريدك الإلكتروني" required><button class="btn dark">اشترك</button></form>
+</section>
+
+<footer>
+  <div class="fcols">
+    <div><a class="logo" href="#">ZARAFH</a><p style="color:#5d554d;line-height:1.9;max-width:300px">علامة أزياء أردنية بتصاميم بسيطة وخامات راقية، للمرأة والرجل.</p></div>
+    <div><h5>المساعدة</h5><ul><li>الشحن والتوصيل</li><li>الإرجاع</li><li>دليل المقاسات</li><li>تواصل معنا</li></ul></div>
+    <div><h5>ZARAFH</h5><ul><li>من نحن</li><li>متاجرنا</li><li>وظائف</li></ul></div>
+    <div><h5>تابعنا</h5><ul><li>Instagram</li><li>TikTok</li><li>Pinterest</li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 ZARAFH</span><span>الأردن · دينار أردني</span></div>
+</footer>
+
+<div class="veil" id="veil" onclick="closeAll()"></div>
+<div class="modal" id="modal"><button class="x" onclick="closeAll()">✕</button><div class="mi"><img id="mImg" src="" alt=""></div>
+  <div class="md"><p class="kicker" id="mTag"></p><h3 id="mName"></h3><b id="mPrice" style="font-weight:500;font-size:18px"></b>
+  <p style="color:#7d746b;line-height:1.9">قصّة مريحة بخامة طبيعية، مصممة لتلبس يومياً. اغسل على درجة حرارة منخفضة.</p>
+  <div><p style="margin-bottom:10px">المقاس</p><div class="sizes" id="mSizes"></div></div>
+  <button class="btn dark" style="align-self:stretch;text-align:center" onclick="addCur()">أضف إلى السلة</button></div></div>
+<aside class="cart" id="cart"><button class="x" style="left:auto;right:auto;position:static;align-self:flex-start" onclick="closeAll()">✕</button>
+  <h3 style="font-weight:500;margin-top:10px">سلة التسوق</h3><div class="citems" id="citems"></div>
+  <div style="border-top:1px solid var(--ink);padding-top:16px"><div style="display:flex;justify-content:space-between"><span>المجموع</span><b id="ctot" style="font-weight:500"></b></div><a class="btn dark" href="#" style="display:block;text-align:center;margin-top:14px">إتمام الطلب</a></div></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const U=(id,w=800)=>`https://images.unsplash.com/${id}?w=${w}&q=80`;
+const P=[
+ {n:'بليزر كتان مزدوج',p:79.9,g:'w',t:'جديد',a:'photo-1509631179647-0177331693ae',b:'photo-1496747611176-843222e1e57c',c:['#d8c8b3','#1d1a17','#8b6f5a']},
+ {n:'قميص صوف أوفرشيرت',p:59.9,g:'m',t:'جديد',a:'photo-1507679799987-c73779587ccf',b:'photo-1552374196-1ab2a1c593e8',c:['#6b5a48','#2c2c2c']},
+ {n:'فستان ساتان ميدي',p:65.9,g:'w',t:'الأكثر مبيعاً',a:'photo-1539109136881-3be0616acf4b',b:'photo-1485968579580-b6d095142e6e',c:['#b9a48f','#000']},
+ {n:'بدلة بقصة واسعة',p:119,g:'m',t:'',a:'photo-1594633312681-425c7b97ccd1',b:'photo-1617137968427-85924c800a22',c:['#3b3631','#9c9183']},
+ {n:'بلوزة تريكو',p:35.9,g:'w',t:'',a:'photo-1529139574466-a303027c1d8b',b:'photo-1515886657613-9f3515b0c78f',c:['#efe9e1','#c3a68a']},
+ {n:'قميص قطن بوبلين',p:39.9,g:'m',t:'',a:'photo-1503342217505-b0a15ec3261c',b:'photo-1552374196-1ab2a1c593e8',c:['#fff','#9fb1c4']},
+ {n:'معطف ترنش',p:99.9,g:'w',t:'إصدار محدود',a:'photo-1475180098004-ca77a66827be',b:'photo-1544022613-e87ca75a784a',c:['#c2a27f','#1d1a17']},
+ {n:'بنطال بكسرات',p:45.9,g:'w',t:'',a:'photo-1434389677669-e08b4cac3105',b:'photo-1581044777550-4cfa60707c03',c:['#d6cbbd','#3b3631']},
+ {n:'حقيبة جلد توت',p:69.9,g:'a',t:'جديد',a:'photo-1551232864-3f0890e580d9',b:'photo-1487222477894-8943e31ef7b2',c:['#8b6f5a','#1d1a17']},
+];
+const fav=new Set(),cart=[];let cur=null,curS=null;
+function render(f='all'){document.getElementById('grid').innerHTML=P.map((x,i)=>(f==='all'||x.g===f)?`
+ <article class="prod reveal"><div class="ph">${x.t?`<span class="tag">${x.t}</span>`:''}
+  <button class="fav ${fav.has(i)?'on':''}" onclick="tf(${i},this)" aria-label="مفضلة"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+  <img src="${U(x.a)}" alt="${x.n}" loading="lazy"><img class="b" src="${U(x.b)}" alt="" loading="lazy">
+  <button class="qv" onclick="qv(${i})">عرض سريع</button></div>
+  <h3>${x.n}</h3><div class="pr"><b>${x.p.toFixed(2)} د.أ</b><div class="sw">${x.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div></article>`:'').join('');observe()}
+document.getElementById('chips').onclick=e=>{const f=e.target.dataset.f;if(!f)return;[...e.currentTarget.children].forEach(b=>b.classList.toggle('on',b===e.target));render(f)};
+function tf(i,el){fav.has(i)?fav.delete(i):fav.add(i);el.classList.toggle('on');document.getElementById('favN').textContent=fav.size}
+function qv(i){cur=i;curS=null;const x=P[i];mImg.src=U(x.a,1000);mName.textContent=x.n;mPrice.textContent=x.p.toFixed(2)+' د.أ';mTag.textContent=x.t||'ZARAFH';
+ mSizes.innerHTML=['XS','S','M','L','XL'].map(s=>`<button onclick="[...this.parentNode.children].forEach(b=>b.classList.remove('on'));this.classList.add('on');curS='${s}'">${s}</button>`).join('');
+ modal.classList.add('on');veil.classList.add('on')}
+function addCur(){if(!curS){toast('اختر المقاس أولاً');return}cart.push({...P[cur],s:curS});drawCart();closeAll();toast('تمت الإضافة إلى السلة ✓')}
+function drawCart(){cartN.textContent=cart.length;citems.innerHTML=cart.length?cart.map((x,k)=>`<div class="ci"><img src="${U(x.a,300)}" alt=""><div>${x.n}<br><small style="color:#7d746b">المقاس ${x.s}</small></div><div>${x.p.toFixed(2)}<br><button style="color:#7d746b;font-size:12px;margin-top:8px" onclick="cart.splice(${k},1);drawCart()">إزالة</button></div></div>`).join(''):'<p style="color:#7d746b;margin-top:24px">سلتك فارغة</p>';ctot.textContent=cart.reduce((a,x)=>a+x.p,0).toFixed(2)+' د.أ'}
+function openCart(){cart_el().classList.add('on');veil.classList.add('on')}
+const cart_el=()=>document.getElementById('cart');
+function closeAll(){[modal,cart_el(),veil].forEach(e=>e.classList.remove('on'))}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),io.unobserve(e.target))),{threshold:.12});
+function observe(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
+render();drawCart();addEventListener('keydown',e=>e.key==='Escape'&&closeAll());
+</script>
+</body>
+</html>
