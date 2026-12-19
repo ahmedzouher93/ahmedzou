@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product — Monte Blaze</title>
+<link rel="icon" href="assets/img/badge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/catalog.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page">
+
+<main class="pdp" id="pdp"></main>
+
+<section class="block">
+  <div class="row"><div><p class="eyebrow">You may also like</p><h2 class="title">Complete the look</h2></div></div>
+  <div class="grid" id="related"></div>
+</section>
+
+<div class="modal" id="guide" role="dialog" aria-label="Size guide">
+  <button class="x" data-close>✕</button>
+  <h3 style="font-weight:500">Size guide</h3>
+  <div id="guideBody"></div>
+  <p class="mute" style="margin-top:18px;text-transform:none;letter-spacing:0">Measurements in cm. Not sure? Save your height and weight in <a class="u" href="sizes.html">My sizes</a> and we'll suggest a size on every product.</p>
+</div>
+<div class="zoom" id="zoom" data-close><img id="zoomImg" alt=""></div>
+
+<div id="footer"></div>
+
+<script>
+document.addEventListener('mb:ready', () => {
+  const {C, $, $$, qs, byId, img, card, money, esc, store, addToBag, toggleWish, recommend, open, DEPTS} = MB;
+  const p = byId[qs.get('id')] || C.products[0];
+  const cat = C.categories.find(c => c.slug === p.cat);
+  document.title = `${p.name} — Monte Blaze`;
+  const wished = () => store.get('mb_wish', []).includes(p.id);
+  const profiles = store.get('mb_profiles', []);
+  let size = null, color = p.colors[0]?.n || '', who = store.get('mb_profile_sel', profiles[0]?.id);
+
+  $('#pdp').innerHTML = `
+  <div class="gallery">
+    ${(p.real ? [...new Set(p.img)] : [p.img[0], p.img[1], p.img[0]]).map((u, i) => `<div class="g" data-z="${u}"><img src="${img(u, 1200)}" alt="${esc(p.name)} view ${i + 1}" ${i === 2 && !p.real ? 'style="object-position:50% 90%"' : ''}></div>`).join('')}
+  </div>
+  <div class="info">
+    <p class="crumbs"><a href="category.html?d=${p.dept}">${DEPTS[p.dept]}</a> / <a href="category.html?d=${p.dept}&c=${p.cat}">${cat ? cat.en : ''}</a></p>
+    <div><h1>${esc(p.name)}</h1><p class="mute" style="margin-top:6px">Ref. ${esc(p.ref)} · <span class="rtl">${esc(p.ar)}</span></p></div>
+    <p class="price">${money(p.price)}</p>
+    ${p.low ? '<p style="color:var(--red)">Only a few left</p>' : ''}
+    <p class="desc">A Monte Blaze Polo Club piece with a clean, classic cut. Made to be worn often — from weekday to weekend. Detailed composition and care will be added with the final product photos.</p>
+    ${p.colors.length ? `<div class="opt"><h5>Colour <span id="cname">${color}</span></h5><div class="colors">${p.colors.map((c, i) => `<button data-color="${c.n}" class="${i ? '' : 'on'}" title="${c.n}" style="background-color:${c.hex}"></button>`).join('')}</div></div>` : ''}
+    ${p.sizes.length ? `<div class="opt"><h5>Size <button class="u" id="openGuide">Size guide</button></h5>
+      <div class="fit" id="fit"></div>
+      <div class="szs" style="margin-top:10px">${p.sizes.map(s => `<button data-s="${s}">${s}</button>`).join('')}</div></div>` : ''}
+    <div class="acts"><button class="btn fill" id="add">${p.sizes.length ? 'Select a size' : 'Add to bag'}</button><button class="heart ${wished() ? 'on' : ''}" id="wish" aria-label="Save">${'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>'}</button></div>
+    <p class="mute">Available in our stores: Mecca Mall · Galleria Mall · Taj Lifestyle · Irbid City Center</p>
+    <div class="acc">
+      <details><summary>Delivery</summary><div class="rtl">مدة التوصيل عادةً من 2 إلى 5 أيام عمل من تاريخ تأكيد الطلب، وتظهر رسوم التوصيل بوضوح في ملخص الفاتورة قبل الدفع. <a class="u" href="policies.html#shipping">سياسة الشحن</a></div></details>
+      <details><summary>Exchanges</summary><div class="rtl">الاستبدال خلال 7 أيام من الاستلام (3 أيام للقطع المخفّضة) مع الفاتورة، والقطعة بحالتها الأصلية مع البطاقات. لا يوجد استرجاع نقدي. <a class="u" href="policies.html#exchange">سياسة الاستبدال</a></div></details>
+      <details><summary>Loyalty points</summary><div>Earn ${Math.round(p.price)} points with this item. <a class="u" href="loyalty.html">How the club works</a></div></details>
+    </div>
+  </div>`;
+
+  /* fit advisor */
+  function drawFit() {
+    const el = $('#fit'); if (!el) return;
+    if (!profiles.length) { el.innerHTML = `<span class="rec">Find your size — save height & weight once in <a class="u" href="sizes.html">My sizes</a>, for you and your family.</span>`; return; }
+    const pr = profiles.find(x => x.id === who) || profiles[0]; who = pr.id;
+    const r = recommend(pr, p);
+    el.innerHTML = `<div class="who">${profiles.map(x => `<button data-who="${x.id}" class="${x.id === who ? 'on' : ''}">${esc(x.name)}</button>`).join('')}<a class="u mute" href="sizes.html" style="align-self:center">Edit</a></div>
+      <span class="rec">${r && r.size ? `Recommended size for <b>${esc(pr.name)}</b>: <b>${r.size}</b> <span class="mute">(${r.why})</span>` : r ? esc(r.why) : 'No size recommendation for this item.'}</span>`;
+    $$('.szs button').forEach(b => b.classList.toggle('rec', !!(r && b.dataset.s === r.size)));
+    if (r && r.size && !size) pickSize(r.size);
+  }
+  function pickSize(s) { size = s; $$('.szs button').forEach(b => b.classList.toggle('on', b.dataset.s === s)); $('#add').textContent = `Add to bag · ${s}`; }
+  drawFit();
+
+  $('#pdp').addEventListener('click', e => {
+    const s = e.target.closest('[data-s]'); if (s) pickSize(s.dataset.s);
+    const c = e.target.closest('[data-color]'); if (c) { color = c.dataset.color; $$('[data-color]').forEach(b => b.classList.toggle('on', b === c)); $('#cname').textContent = color; }
+    const w = e.target.closest('[data-who]'); if (w) { who = w.dataset.who; store.set('mb_profile_sel', who); size = null; drawFit(); }
+    const z = e.target.closest('[data-z]'); if (z) { $('#zoomImg').src = img(z.dataset.z, 2000); open('zoom'); }
+  });
+  $('#add').onclick = () => {
+    if (p.sizes.length && !size) { MB.toast('Please select a size'); return; }
+    addToBag(p.id, size || '', color); open('bag');
+  };
+  $('#wish').onclick = () => { toggleWish(p.id); $('#wish').classList.toggle('on', wished()); };
+
+  /* size guide */
+  const guides = {
+    adult: [['Size', 'Chest', 'Waist', 'Height'], ['S', '92–96', '78–82', '165–172'], ['M', '96–102', '82–88', '170–178'], ['L', '102–108', '88–94', '175–183'], ['XL', '108–116', '94–102', '178–188'], ['XXL', '116–124', '102–110', '180–192']],
+    waist: [['Size', 'Waist', 'Hip', 'Inseam'], ['30', '76', '94', '80'], ['32', '81', '99', '81'], ['34', '86', '104', '82'], ['36', '91', '109', '83'], ['38', '96', '114', '84']],
+    boys: [['Size', 'Age', 'Height', 'Chest'], ['4Y', '3–4', '98–110', '56'], ['6Y', '5–6', '110–122', '60'], ['8Y', '7–8', '122–134', '65'], ['10Y', '9–10', '134–146', '70'], ['12Y', '11–12', '146–158', '75']],
+    shoes: [['EU', 'UK', 'US', 'Foot (cm)'], ['40', '6.5', '7', '25.5'], ['41', '7', '8', '26'], ['42', '8', '9', '26.7'], ['43', '9', '10', '27.5'], ['44', '9.5', '10.5', '28.2']],
+  };
+  const g = p.cat === 'shoes' ? guides.shoes : p.sizes[0] === '30' ? guides.waist : p.dept === 'boys' ? guides.boys : guides.adult;
+  $('#guideBody').innerHTML = `<table><tr>${g[0].map(h => `<th>${h}</th>`).join('')}</tr>${g.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  $('#openGuide') && ($('#openGuide').onclick = () => { $('#guide').classList.add('on'); $('#veil').classList.add('on'); });
+
+  const rel = C.products.filter(x => x.id !== p.id && x.dept === p.dept && (x.cat === p.cat || ['trousers', 'shoes', 'accessories'].includes(x.cat)));
+  const seen = new Set();
+  $('#related').innerHTML = rel.filter(x => !seen.has(x.name) && seen.add(x.name)).slice(0, 8).map(card).join('');
+});
+</script>
+</body>
+</html>

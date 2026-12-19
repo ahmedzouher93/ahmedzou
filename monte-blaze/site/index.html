@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte Blaze Polo Club — Men & Boys</title>
+<meta name="description" content="Monte Blaze Polo Club — shirts, polos, knitwear, denim, shoes and watches. Stores in Amman and Irbid.">
+<link rel="icon" href="assets/img/badge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/catalog.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="home">
+
+<div class="hero" id="hero">
+  <a class="slide" href="category.html?d=men"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=2000&q=80&auto=format&fit=crop" alt="Monte Blaze menswear"><div class="cap"><p>Men · Winter 26</p><h2>The polo club,<br>in the city.</h2><span class="u">Shop men</span></div></a>
+  <a class="slide" href="category.html?d=men&c=shirts"><img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=2000&q=80&auto=format&fit=crop" alt="Shirts"><div class="cap"><p>Shirts</p><h2>Oxford, linen<br>and stripes.</h2><span class="u">Discover shirts</span></div></a>
+  <a class="slide" href="category.html?d=boys"><img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=2000&q=80&auto=format&fit=crop" alt="Boys"><div class="cap"><p>Boys · 4–12 years</p><h2>Little gentlemen.</h2><span class="u">Shop boys</span></div></a>
+  <a class="slide" href="category.html?d=all&c=watches"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=2000&q=80&auto=format&fit=crop" alt="Watches"><div class="cap"><p>Santa Barbara Polo</p><h2>Time, well kept.</h2><span class="u">Shop watches</span></div></a>
+</div>
+<nav class="tabs" id="tabs"><button class="on">Men</button><button>Shirts</button><button>Boys</button><button>Watches</button></nav>
+<div class="counter" id="ctr">01 / 04</div>
+
+<div class="marquee" aria-hidden="true"><div>Exchange within 7 days — Delivery across Jordan in 2–5 working days — 4 stores in Amman & Irbid — Loyalty club: earn points on every order — Exchange within 7 days — Delivery across Jordan in 2–5 working days — 4 stores in Amman & Irbid — Loyalty club: earn points on every order — </div></div>
+
+<section class="block" id="shop">
+  <div class="row reveal">
+    <div><p class="eyebrow">New in</p><h2 class="title">This season</h2></div>
+    <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="men">Men</button><button data-f="boys">Boys</button><a href="category.html?d=all&new=1">View all →</a></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="row reveal"><div><p class="eyebrow">Shop by category</p><h2 class="title">Club essentials</h2></div></div>
+  <div class="tiles reveal">
+    <a class="tile" href="category.html?d=men&c=polos"><img src="https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=900&q=80&auto=format&fit=crop" alt="" loading="lazy"><span>Polo shirts</span></a>
+    <a class="tile" href="category.html?d=men&c=knitwear"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=900&q=80&auto=format&fit=crop" alt="" loading="lazy"><span>Knitwear</span></a>
+    <a class="tile" href="category.html?d=all&c=watches"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=900&q=80&auto=format&fit=crop" alt="" loading="lazy"><span>Watches</span></a>
+  </div>
+</section>
+
+<section class="split">
+  <div class="img"><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=1600&q=80&auto=format&fit=crop" alt="Monte Blaze tailoring" loading="lazy"></div>
+  <div class="txt reveal">
+    <p class="eyebrow">Monte Blaze Polo Club</p>
+    <h2 class="title">Heritage cut<br>for every day.</h2>
+    <p>Three riders, one standard. Monte Blaze dresses men and boys in clean shirts, soft knitwear and well-made denim — pieces that move from the office to the weekend without trying too hard.</p>
+    <a class="btn" href="category.html?d=men">Explore the collection</a>
+  </div>
+</section>
+
+<section class="block">
+  <div class="row reveal"><div><p class="eyebrow">Visit us</p><h2 class="title">Four stores in Jordan</h2></div><a class="u" href="stores.html">All stores →</a></div>
+  <div class="stores" id="storeList" style="padding:0"></div>
+</section>
+
+<section class="news reveal">
+  <p class="eyebrow">Newsletter</p>
+  <h2 class="title">First to know.</h2>
+  <form id="news"><input type="email" placeholder="Email address" required aria-label="Email"><button>Join →</button></form>
+</section>
+
+<div id="footer"></div>
+
+<script>
+document.addEventListener('mb:ready', () => {
+  const {C, $, $$, card, reveal, toast, STORES} = MB;
+  const fresh = C.products.filter(p => p.isNew);
+  const render = f => {
+    const list = (f === 'all' ? fresh : fresh.filter(p => p.dept === f));
+    const seen = new Set(); // one product per name keeps the edit varied
+    $('#grid').innerHTML = list.filter(p => !seen.has(p.name + p.dept) && seen.add(p.name + p.dept)).slice(0, 8).map(card).join('');
+  };
+  render('all');
+  $('#filters').onclick = e => { const f = e.target.dataset.f; if (!f) return; $$('#filters button').forEach(b => b.classList.toggle('on', b === e.target)); render(f); };
+  $('#storeList').innerHTML = STORES.map(s => `<div class="store"><span class="city">${s.city}</span><h3>${s.name}</h3><span class="rtl mute">${s.ar}</span><div class="links"><a class="u" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent('Monte Blaze ' + s.name + ' ' + s.city + ' Jordan')}">Directions</a></div></div>`).join('');
+  $('#news').onsubmit = e => { e.preventDefault(); toast('Thank you for subscribing'); e.target.reset(); };
+
+  const hero = $('#hero'), slides = [...hero.children], tabs = $$('#tabs button');
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = slides.indexOf(e.target); e.target.classList.add('in'); tabs.forEach((t, j) => t.classList.toggle('on', i === j)); $('#ctr').textContent = `0${i + 1} / 0${slides.length}`; }), {root: hero, threshold: .6});
+  slides.forEach(s => obs.observe(s));
+  tabs.forEach((t, i) => t.onclick = () => slides[i].scrollIntoView({behavior: 'smooth'}));
+  reveal();
+});
+</script>
+</body>
+</html>
