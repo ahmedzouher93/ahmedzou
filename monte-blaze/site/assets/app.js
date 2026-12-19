@@ -11,7 +11,7 @@ const qs = new URLSearchParams(location.search);
 const money = n => Number(n).toFixed(2) + ' JOD';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId = Object.fromEntries(C.products.map(p => [p.id, p]));
-const img = (u, w = 800) => `${u}?w=${w}&q=80&auto=format&fit=crop`;
+const img = (u, w = 800) => u.startsWith('http') ? `${u}?w=${w}&q=80&auto=format&fit=crop` : u;
 const DEPTS = {men: 'Men', boys: 'Boys', women: 'Women'};
 const FREE_SHIP = 50;   // JOD — placeholder threshold, confirm with the business
 

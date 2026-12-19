@@ -42,7 +42,7 @@ document.addEventListener('mb:ready', () => {
 
   $('#pdp').innerHTML = `
   <div class="gallery">
-    ${[p.img[0], p.img[1], p.img[0]].map((u, i) => `<div class="g" data-z="${u}"><img src="${img(u, 1200)}" alt="${esc(p.name)} view ${i + 1}" ${i === 2 ? 'style="object-position:50% 90%"' : ''}></div>`).join('')}
+    ${(p.real ? [...new Set(p.img)] : [p.img[0], p.img[1], p.img[0]]).map((u, i) => `<div class="g" data-z="${u}"><img src="${img(u, 1200)}" alt="${esc(p.name)} view ${i + 1}" ${i === 2 && !p.real ? 'style="object-position:50% 90%"' : ''}></div>`).join('')}
   </div>
   <div class="info">
     <p class="crumbs"><a href="category.html?d=${p.dept}">${DEPTS[p.dept]}</a> / <a href="category.html?d=${p.dept}&c=${p.cat}">${cat ? cat.en : ''}</a></p>
