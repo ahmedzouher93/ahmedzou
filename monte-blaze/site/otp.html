@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify — Monte Blaze</title>
+<link rel="icon" href="assets/img/badge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/catalog.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page">
+
+<main class="narrow">
+  <h1>Enter the code</h1>
+  <p class="lead">We sent a 4-digit code to <b id="num" style="direction:ltr;unicode-bidi:embed"></b>. <a class="u" href="login.html">Change number</a></p>
+  <form id="f">
+    <div class="otp" id="boxes"></div>
+    <button class="btn fill" style="width:100%" id="go" disabled>Verify</button>
+  </form>
+  <p style="margin-top:22px;text-align:center"><button id="resend" class="mute" disabled></button></p>
+  <p class="note" style="margin-top:26px">Demo: no SMS was sent. Type any 4 digits to continue.</p>
+</main>
+
+<div id="footer"></div>
+
+<script>
+document.addEventListener('mb:ready', () => {
+const {$, $$, qs, store, toast} = MB;
+const phone = sessionStorage.getItem('mb_pending');
+if (!phone) { location.replace('login.html'); return; }
+$('#num').textContent = phone;
+$('#boxes').innerHTML = '<input inputmode="numeric" maxlength="1" aria-label="Digit">'.repeat(4);
+const ins = $$('#boxes input'); ins[0].focus();
+const code = () => ins.map(i => i.value).join('');
+ins.forEach((inp, i) => {
+  inp.oninput = () => { inp.value = inp.value.replace(/\D/g, '').slice(-1); if (inp.value && ins[i + 1]) ins[i + 1].focus(); $('#go').disabled = code().length < 4; if (code().length === 4) $('#f').requestSubmit(); };
+  inp.onkeydown = e => { if (e.key === 'Backspace' && !inp.value && ins[i - 1]) ins[i - 1].focus(); };
+  inp.onpaste = e => { const d = (e.clipboardData.getData('text').match(/\d/g) || []).slice(0, 4); d.forEach((v, j) => ins[j].value = v); e.preventDefault(); $('#go').disabled = code().length < 4; if (d.length === 4) $('#f').requestSubmit(); };
+});
+let t = 30; const tick = () => { const b = $('#resend'); if (t > 0) { b.disabled = true; b.textContent = `Resend code in 0:${String(t).padStart(2, '0')}`; t--; setTimeout(tick, 1000); } else { b.disabled = false; b.textContent = 'Resend code'; } };
+tick(); $('#resend').onclick = () => { toast('A new code was sent (demo)'); t = 30; tick(); };
+$('#f').onsubmit = e => {
+  e.preventDefault(); if (code().length < 4) return;
+  const prev = store.get('mb_user_' + phone, null);
+  store.set('mb_user', prev || {phone, name: '', since: new Date().toISOString().slice(0, 10)});
+  sessionStorage.removeItem('mb_pending');
+  const next = qs.get('next');
+  location.href = next === 'bag' ? 'index.html' : next || 'account.html';
+};
+});
+</script>
+</body>
+</html>

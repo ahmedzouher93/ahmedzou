@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My sizes — Monte Blaze</title>
+<link rel="icon" href="assets/img/badge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/catalog.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page">
+
+<main class="acct">
+  <nav id="anav"></nav>
+  <div>
+    <h1>My sizes</h1>
+    <p class="mute" style="text-transform:none;letter-spacing:0;font-size:14px;line-height:1.7;max-width:620px">Save height and weight for yourself and your family. On every product page you can pick a person and we'll recommend the right size for them.</p>
+    <div class="profiles" id="list"></div>
+    <button class="btn" id="addBtn">+ Add a person</button>
+    <form class="pform" id="pf" hidden>
+      <h3 class="full" style="font-weight:500;margin-bottom:22px" id="ftitle">New person</h3>
+      <div class="field"><label for="pname">Name</label><input id="pname" required placeholder="e.g. Ahmad"></div>
+      <div class="field"><label for="rel">Relationship</label><select id="rel"><option>Me</option><option>Son</option><option>Husband</option><option>Father</option><option>Brother</option><option>Friend</option><option>Other</option></select></div>
+      <div class="field"><label>Shopping in</label><div class="seg" id="type"><button type="button" data-v="adult" class="on">Men</button><button type="button" data-v="boy">Boys</button></div></div>
+      <div class="field"><label for="height">Height (cm)</label><input id="height" type="number" min="80" max="220" required></div>
+      <div class="field"><label for="weight">Weight (kg)</label><input id="weight" type="number" min="10" max="200" required></div>
+      <div class="field"><label for="shoe">Shoe size (EU, optional)</label><input id="shoe" type="number" min="25" max="48"></div>
+      <div class="field full"><label>Preferred fit</label><div class="seg" id="fit"><button type="button" data-v="slim">Slim</button><button type="button" data-v="regular" class="on">Regular</button><button type="button" data-v="relaxed">Relaxed</button></div></div>
+      <div class="full" style="display:flex;gap:10px"><button class="btn fill">Save</button><button type="button" class="btn" id="cancel">Cancel</button></div>
+    </form>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script>
+document.addEventListener('mb:ready', () => {
+const {$, $$, store, qs, esc, toast, money, user} = MB;
+if (!user()) { location.replace('login.html?next=' + encodeURIComponent(location.pathname.split('/').pop())); return; }
+const NAV = [['account.html','Overview'],['sizes.html','My sizes'],['loyalty.html','Loyalty club'],['wishlist.html','Wishlist']];
+$('#anav').innerHTML = NAV.map(([h,t]) => `<a href="${h}" class="${location.pathname.endsWith(h) ? 'on' : ''}">${t}</a>`).join('') + '<a href="#" id="logout">Log out</a>';
+$('#logout').onclick = e => { e.preventDefault(); localStorage.removeItem('mb_user'); location.href = 'index.html'; };
+const TIERS = [{k:'silver', n:'Silver', min:0, c:'#a7adb5'}, {k:'gold', n:'Gold', min:500, c:'#c5a65a'}, {k:'platinum', n:'Platinum', min:1500, c:'#3d4f73'}];
+const points = store.get('mb_points', 320);   // demo balance until the real loyalty system is connected
+const tier = [...TIERS].reverse().find(t => points >= t.min);
+
+const {recommend} = MB;
+let list = store.get('mb_profiles', []), editing = null;
+const seg = id => $(`#${id} .on`).dataset.v;
+const setSeg = (id, v) => $$(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
+['type', 'fit'].forEach(id => $('#' + id).onclick = e => e.target.dataset.v && setSeg(id, e.target.dataset.v));
+const fake = (cat, sizes) => ({cat, sizes, dept: 'men'});
+function draw() {
+  $('#list').innerHTML = list.length ? list.map(p => {
+    const boy = p.type === 'boy';
+    const top = recommend(p, fake('shirts', boy ? ['4Y','6Y','8Y','10Y','12Y'] : ['S','M','L','XL','XXL']));
+    const bottom = boy ? null : recommend(p, fake('jeans', ['30','32','34','36','38']));
+    return `<div class="profile"><h3>${esc(p.name)} <span class="mute">· ${esc(p.rel)}</span></h3>
+      <div class="row2"><span>${p.height} cm</span><span>${p.weight} kg</span><span>${p.fit}</span>${p.shoe ? `<span>EU ${p.shoe}</span>` : ''}</div>
+      <div style="display:flex;gap:28px;margin-top:10px"><div><span class="mute">Tops</span><div class="sz">${top?.size || '—'}</div></div>${bottom ? `<div><span class="mute">Jeans</span><div class="sz">${bottom.size || '—'}</div></div>` : ''}${p.shoe ? `<div><span class="mute">Shoes</span><div class="sz">${p.shoe}</div></div>` : ''}</div>
+      <div class="acts2"><button class="u" data-edit="${p.id}">Edit</button><button class="u mute" data-del="${p.id}">Remove</button></div></div>`;
+  }).join('') : '<p class="mute" style="text-transform:none;letter-spacing:0">No one added yet.</p>';
+}
+function form(p) {
+  editing = p ? p.id : null; $('#pf').hidden = false; $('#addBtn').hidden = true; $('#ftitle').textContent = p ? 'Edit ' + p.name : 'New person';
+  $('#pname').value = p?.name || ''; $('#rel').value = p?.rel || (list.length ? 'Son' : 'Me'); $('#height').value = p?.height || ''; $('#weight').value = p?.weight || ''; $('#shoe').value = p?.shoe || '';
+  setSeg('type', p?.type || 'adult'); setSeg('fit', p?.fit || 'regular'); $('#pname').focus();
+}
+const hide = () => { $('#pf').hidden = true; $('#addBtn').hidden = false; };
+$('#addBtn').onclick = () => form(); $('#cancel').onclick = hide;
+$('#list').onclick = e => {
+  const ed = e.target.dataset.edit, del = e.target.dataset.del;
+  if (ed) form(list.find(p => p.id === ed));
+  if (del) { list = list.filter(p => p.id !== del); store.set('mb_profiles', list); draw(); toast('Removed'); }
+};
+$('#pf').onsubmit = e => {
+  e.preventDefault();
+  const p = {id: editing || 'p' + Date.now(), name: $('#pname').value.trim(), rel: $('#rel').value, type: seg('type'), fit: seg('fit'), height: +$('#height').value, weight: +$('#weight').value, shoe: +$('#shoe').value || null};
+  list = editing ? list.map(x => x.id === editing ? p : x) : [...list, p];
+  store.set('mb_profiles', list); hide(); draw(); toast(`${p.name} saved`);
+};
+draw(); if (!list.length) form();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loyalty club — Monte Blaze</title>
+<link rel="icon" href="assets/img/badge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/catalog.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body class="page">
+
+<main class="acct">
+  <nav id="anav"></nav>
+  <div>
+    <h1>Loyalty club</h1>
+    <div class="tier-card" id="card"></div>
+    <h3 style="font-weight:500;margin:40px 0 16px">Membership levels</h3>
+    <div class="tiers" id="tiers"></div>
+    <h3 style="font-weight:500;margin:50px 0 6px">How it works</h3>
+    <p class="mute" style="text-transform:none;letter-spacing:0;font-size:14px;line-height:1.8;max-width:680px">Earn points on every purchase online and in our stores — just give your mobile number at the till. Your level is based on the points you earn in a calendar year. 100 points = 1 JOD off your next order.</p>
+    <h3 style="font-weight:500;margin:40px 0 0">Points history</h3>
+    <table class="hist"><thead><tr><th>Date</th><th>Activity</th><th>Points</th></tr></thead><tbody id="hist"></tbody></table>
+    <p class="note" style="margin-top:30px">Demo figures: the levels, thresholds and balance shown here are examples until the real loyalty rules are confirmed.</p>
+  </div>
+</main>
+
+<div id="footer"></div>
+
+<script>
+document.addEventListener('mb:ready', () => {
+const {$, $$, store, qs, esc, toast, money, user} = MB;
+if (!user()) { location.replace('login.html?next=' + encodeURIComponent(location.pathname.split('/').pop())); return; }
+const NAV = [['account.html','Overview'],['sizes.html','My sizes'],['loyalty.html','Loyalty club'],['wishlist.html','Wishlist']];
+$('#anav').innerHTML = NAV.map(([h,t]) => `<a href="${h}" class="${location.pathname.endsWith(h) ? 'on' : ''}">${t}</a>`).join('') + '<a href="#" id="logout">Log out</a>';
+$('#logout').onclick = e => { e.preventDefault(); localStorage.removeItem('mb_user'); location.href = 'index.html'; };
+const TIERS = [{k:'silver', n:'Silver', min:0, c:'#a7adb5'}, {k:'gold', n:'Gold', min:500, c:'#c5a65a'}, {k:'platinum', n:'Platinum', min:1500, c:'#3d4f73'}];
+const points = store.get('mb_points', 320);   // demo balance until the real loyalty system is connected
+const tier = [...TIERS].reverse().find(t => points >= t.min);
+
+const DATA = {
+  silver:   {earn: '1 point per 1 JOD', perks: ['Welcome gift: 50 points', 'Birthday surprise', 'Members-only newsletter']},
+  gold:     {earn: '1.25 points per 1 JOD', perks: ['Everything in Silver', 'Free delivery on every order', 'Early access to sales', 'Double points in your birthday month']},
+  platinum: {earn: '1.5 points per 1 JOD', perks: ['Everything in Gold', 'Free exchange pickup from your door', 'Private sale invitations', 'Free gift wrapping']},
+};
+const next = TIERS[TIERS.indexOf(tier) + 1];
+const pct = next ? Math.round((points - tier.min) / (next.min - tier.min) * 100) : 100;
+$('#card').className = 'tier-card ' + tier.k;
+$('#card').innerHTML = `<img src="assets/img/mark-white.svg" alt=""><span>Monte Blaze Polo Club · ${tier.n} member</span>
+  <div class="pts">${points} pts</div><span>Worth ${money(points / 100)} on your next order</span>
+  <div class="prog"><i style="width:${pct}%"></i></div>
+  <span>${next ? `${next.min - points} points to ${next.n}` : 'You are at the highest level'}</span>`;
+$('#tiers').innerHTML = TIERS.map(t => `<div class="tier ${t === tier ? 'cur' : ''}"><h3><i style="background:${t.c}"></i>${t.n}${t === tier ? ' <span class="mute">· your level</span>' : ''}</h3>
+  <p class="mute" style="margin-bottom:12px">${t.min ? `From ${t.min} points` : 'From your first order'} · ${DATA[t.k].earn}</p><ul>${DATA[t.k].perks.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('#hist').innerHTML = [['2026-12-02', 'Purchase · Mecca Mall', '+139'], ['2026-11-14', 'Purchase · Online', '+81'], ['2026-10-01', 'Welcome gift', '+50'], ['2026-09-20', 'Purchase · Irbid City Center', '+50']]
+  .map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+});
+</script>
+</body>
+</html>
